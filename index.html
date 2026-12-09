@@ -321,26 +321,25 @@
   </footer>
 
   <script>
-    const API_URL = "YOUR_APPS_SCRIPT_URL"; 
+    // ⚠️ هنا تم تثبيت رابط الـ Worker مالتك
+    const API_URL = "https://gov.phone3rashid.workers.dev"; 
+    
     const statusEl = document.getElementById("status");
 
-    // --- الخدعة الجديدة: مسح الصفر تلقائياً عند الدخول للخانة ---
+    // --- مسح الصفر تلقائياً عند الدخول للخانة ---
     const numberInputs = document.querySelectorAll('input[type="number"]');
     numberInputs.forEach(input => {
-      // أول ما يدوس عليها، إذا كانت 0 تنمسح
       input.addEventListener('focus', function() {
         if (this.value === '0') {
           this.value = '';
         }
       });
-      // إذا طلع منها وما كتب شي، يرجع الصفر
       input.addEventListener('blur', function() {
         if (this.value === '') {
           this.value = '0';
         }
       });
     });
-    // -------------------------------------------------------------
 
     function updateClock() {
       const now = new Date();
@@ -354,10 +353,10 @@
     function renderTotals(totals) {
       if(!totals) return;
       document.getElementById("total-hawli").textContent = totals.hawli || 0;
-      document.getElementById("total-barakh").textContent = totals.barakh;
-      document.getElementById("total-jadi").textContent = totals.jadi;
-      document.getElementById("total-naaja").textContent = totals.naaja;
-      document.getElementById("total-kabsh").textContent = totals.kabsh;
+      document.getElementById("total-barakh").textContent = totals.barakh || 0;
+      document.getElementById("total-jadi").textContent = totals.jadi || 0;
+      document.getElementById("total-naaja").textContent = totals.naaja || 0;
+      document.getElementById("total-kabsh").textContent = totals.kabsh || 0;
     }
 
     async function loadTotals() {
@@ -373,7 +372,10 @@
       statusEl.textContent = "جاري الإرسال...";
       statusEl.className = "status";
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const res = await fetch(API_URL, { 
+          method: "POST", 
+          body: JSON.stringify(payload) 
+        });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "حدث خطأ");
         if(data.totals) renderTotals(data.totals);
@@ -386,7 +388,6 @@
     }
 
     document.getElementById("saveBtn").addEventListener("click", async () => {
-      // نتأكد إذا الخانة فاضية نعتبرها صفر
       const getVal = (id) => document.getElementById(id).value === '' ? 0 : Number(document.getElementById(id).value);
 
       const payload = {
