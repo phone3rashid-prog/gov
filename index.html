@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>وكيل عثمان - متابعة الماشية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html, body {
+      background-color: #f7f8f9 !important;
+      color: #333 !important;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 15px;
+    }
+
+    .main-header {
+      text-align: center;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      margin: 0 auto 10px;
+      color: #d93025;
+    }
+    .logo-icon svg { width: 100%; height: 100%; }
+    .main-header h1 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #222 !important;
+    }
+    .subtitle {
+      color: #666 !important;
+      font-size: 15px;
+      margin-top: 5px;
+    }
+
+    .main-card {
+      background: #ffffff !important;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 25px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f0f0f0;
+    }
+
+    /* صفوف الإدخال */
+    .input-row {
+      margin-bottom: 12px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .input-group label {
+      font-weight: 900;
+      font-size: 18px;
+      color: #333 !important;
+    }
+    
+    /* الخانة المفلطحة والعريضة */
+    .input-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .input-wrapper input {
+      width: 85%;
+      height: 45px;
+      padding: 0 10px;
+      border: 2px solid #f5d76e !important;
+      background-color: #fffdf5 !important;
+      border-radius: 8px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #d93025 !important;
+      text-align: center;
+      outline: none;
+      transition: 0.2s;
+    }
+    .input-wrapper input:focus {
+      border-color: #e6b800 !important;
+      box-shadow: 0 0 0 3px rgba(245, 215, 110, 0.3);
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 15px;
+      background: #d93025 !important;
+      color: white !important;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 15px;
+      margin-bottom: 20px;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(217, 48, 37, 0.2);
+    }
+    .save-btn:active { transform: scale(0.98); }
+
+    /* المربع الأخضر للإجمالي */
+    .total-box {
+      background: #e6f4ea !important;
+      border: 2px solid #a8dab5 !important;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .total-header {
+      text-align: center;
+      font-weight: 700;
+      color: #137333 !important;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    .total-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .total-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff !important;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #333 !important;
+    }
+    .total-item.full-width {
+      grid-column: span 2;
+    }
+    .total-item b {
+      color: #137333 !important;
+      font-size: 18px;
+    }
+
+    /* التصفير */
+    .reset-section {
+      text-align: center;
+      border-top: 1px dashed #ddd;
+      padding-top: 15px;
+    }
+    .reset-trigger {
+      background: none;
+      border: none;
+      color: #888 !important;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .reset-area {
+      margin-top: 15px;
+      background: #fff5f5 !important;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      display: none;
+    }
+    .reset-area input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 10px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: #fff !important;
+      color: #333 !important;
+    }
+    .btn-danger {
+      width: 100%;
+      padding: 10px;
+      background: #d93025 !important;
+      color: white !important;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .status {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 20px;
+    }
+    .status.ok { color: #137333 !important; }
+    .status.err { color: #d93025 !important; }
+
+    .datetime-footer {
+      margin-top: 25px;
+      color: #777 !important;
+      font-size: 14px;
+      font-weight: 600;
+      background: #fff !important;
+      padding: 8px 20px;
+      border-radius: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+    </div>
+    <h1>وكيل عثمان</h1>
+    <p class="subtitle">متابعة تسجيل الماشية اليومي</p>
+  </header>
+
+  <main class="main-card">
+    
+    <!-- 1. حولي -->
+    <div class="input-row">
+      <div class="input-group">
+        <label>حولي (العدد)</label>
+        <div class="input-wrapper">
+          <input type="number" id="hawli" value="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. برخ -->
+    <div class="input-row">
+      <div class="input-group">
+        <label>برخ (العدد)</label>
+        <div class="input-wrapper">
+          <input type="number" id="barakh" value="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. جدي -->
+    <div class="input-row">
+      <div class="input-group">
+        <label>جدي (العدد)</label>
+        <div class="input-wrapper">
+          <input type="number" id="jadi" value="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. نعجة -->
+    <div class="input-row">
+      <div class="input-group">
+        <label>نعجة (العدد)</label>
+        <div class="input-wrapper">
+          <input type="number" id="naaja" value="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. كبش -->
+    <div class="input-row">
+      <div class="input-group">
+        <label>كبش (العدد)</label>
+        <div class="input-wrapper">
+          <input type="number" id="kabsh" value="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <button id="saveBtn" class="save-btn">💾 حفظ وإرسال للوكيل</button>
+
+    <!-- الإجمالي -->
+    <div class="total-box">
+      <div class="total-header">الإجمالي (الصافي):</div>
+      <div class="total-grid">
+        <div class="total-item full-width"><span>حولي:</span> <b id="total-hawli">0</b></div>
+        <div class="total-item"><span>برخ:</span> <b id="total-barakh">0</b></div>
+        <div class="total-item"><span>جدي:</span> <b id="total-jadi">0</b></div>
+        <div class="total-item"><span>نعجة:</span> <b id="total-naaja">0</b></div>
+        <div class="total-item"><span>كبش:</span> <b id="total-kabsh">0</b></div>
+      </div>
+    </div>
+
+    <!-- التصفير -->
+    <div class="reset-section">
+      <button id="showResetBtn" class="reset-trigger">🔄 تصفير الجرد</button>
+      
+      <div id="resetArea" class="reset-area">
+        <input type="password" id="resetCode" placeholder="اكتب رمز التصفير السري">
+        <button id="confirmResetBtn" class="btn-danger">تأكيد التصفير</button>
+      </div>
+    </div>
+
+    <p id="status" class="status"></p>
+  </main>
+
+  <footer class="datetime-footer" id="datetime">
+    جاري تحميل الوقت...
+  </footer>
+
+  <script>
+    const API_URL = "YOUR_APPS_SCRIPT_URL"; 
+    const statusEl = document.getElementById("status");
+
+    // --- الخدعة الجديدة: مسح الصفر تلقائياً عند الدخول للخانة ---
+    const numberInputs = document.querySelectorAll('input[type="number"]');
+    numberInputs.forEach(input => {
+      // أول ما يدوس عليها، إذا كانت 0 تنمسح
+      input.addEventListener('focus', function() {
+        if (this.value === '0') {
+          this.value = '';
+        }
+      });
+      // إذا طلع منها وما كتب شي، يرجع الصفر
+      input.addEventListener('blur', function() {
+        if (this.value === '') {
+          this.value = '0';
+        }
+      });
+    });
+    // -------------------------------------------------------------
+
+    function updateClock() {
+      const now = new Date();
+      const date = now.toLocaleDateString("ar-IQ", { year: "numeric", month: "long", day: "numeric" });
+      const time = now.toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("datetime").textContent = `📅 ${date} ⏰ ${time}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    function renderTotals(totals) {
+      if(!totals) return;
+      document.getElementById("total-hawli").textContent = totals.hawli || 0;
+      document.getElementById("total-barakh").textContent = totals.barakh;
+      document.getElementById("total-jadi").textContent = totals.jadi;
+      document.getElementById("total-naaja").textContent = totals.naaja;
+      document.getElementById("total-kabsh").textContent = totals.kabsh;
+    }
+
+    async function loadTotals() {
+      try {
+        const res = await fetch(`${API_URL}?action=load`);
+        const data = await res.json();
+        if (data.ok) renderTotals(data.totals);
+      } catch (e) { console.log("لم يتم جلب الإجمالي"); }
+    }
+    loadTotals();
+
+    async function sendData(payload) {
+      statusEl.textContent = "جاري الإرسال...";
+      statusEl.className = "status";
+      try {
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "حدث خطأ");
+        if(data.totals) renderTotals(data.totals);
+        return data;
+      } catch (e) {
+        statusEl.textContent = "❌ " + e.message;
+        statusEl.className = "status err";
+        throw e;
+      }
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", async () => {
+      // نتأكد إذا الخانة فاضية نعتبرها صفر
+      const getVal = (id) => document.getElementById(id).value === '' ? 0 : Number(document.getElementById(id).value);
+
+      const payload = {
+        action: "save",
+        hawli: getVal("hawli"),
+        barakh: getVal("barakh"),
+        jadi: getVal("jadi"),
+        naaja: getVal("naaja"),
+        kabsh: getVal("kabsh"),
+      };
+
+      try {
+        await sendData(payload);
+        statusEl.textContent = "✅ تم الحفظ والإرسال بنجاح";
+        statusEl.className = "status ok";
+        
+        // تصفير الخانات بعد الحفظ
+        document.getElementById("hawli").value = 0;
+        document.getElementById("barakh").value = 0;
+        document.getElementById("jadi").value = 0;
+        document.getElementById("naaja").value = 0;
+        document.getElementById("kabsh").value = 0;
+      } catch (e) {}
+    });
+
+    document.getElementById("showResetBtn").addEventListener("click", () => {
+      const resetArea = document.getElementById("resetArea");
+      resetArea.style.display = resetArea.style.display === "block" ? "none" : "block";
+    });
+
+    document.getElementById("confirmResetBtn").addEventListener("click", async () => {
+      const code = document.getElementById("resetCode").value.trim();
+      if (!code) return (statusEl.textContent = "⚠️ اكتب الرمز السري أولاً", statusEl.className = "status err");
+      if (!confirm("هل أنت متأكد من التصفير الكلي للأرقام؟")) return;
+
+      try {
+        await sendData({ action: "reset_total", code: code });
+        statusEl.textContent = "⚠️ تم التصفير الكلي بنجاح";
+        statusEl.className = "status ok";
+        document.getElementById("resetCode").value = "";
+        document.getElementById("resetArea").style.display = "none";
+      } catch (e) {
+        if(e.message.includes("رمز")) statusEl.textContent = "❌ الرمز السري خطأ!";
+      }
+    });
+  </script>
+</body>
+</html>
